@@ -363,10 +363,30 @@ function guideAdult({x=80,y=215,scale=.88,pose=1,blink=sceneBlink}={}){
  head+=path('M85 82L82 93L87 94','none','#C18C77',1.4)+path('M75 102Q85 110 96 100Q85 104 75 102Z','#A45F5D')+ellipse(58,99,3,4,'#C4A265')+ellipse(110,99,3,4,'#C4A265');
  if(sceneTalking)head+=ellipse(85,103,7,1.3+2*Math.abs(Math.sin(sceneTime*12)),'#915955');
  a+=group('guide-head',0,0,1,head);
- a+=group('guide-left-arm',0,0,1,path('M48 150Q32 145 26 167L10 239Q10 251 23 259L49 269L55 253L31 239L52 177Z','#686A87')+palm(47,251,.64));
- a+='<g transform="rotate('+ (sceneTalking?4*Math.sin(sceneTime*2.1)+1.5*Math.sin(sceneTime*3.7):0)+' 106 154)">';
- a+=pose?group('guide-right-arm',0,0,1,path('M99 144Q117 143 129 165L155 206L190 172L202 187L165 231Q153 244 141 228L102 184Z','#85849D')+path('M189 174L203 164L216 160L222 166L207 185L202 190Z','#E4AF96')+palm(211,157,.7,true)):group('guide-right-arm',0,0,1,path('M100 144Q124 141 131 171L143 247L121 251L108 181Z','#85849D')+palm(124,249,.7));
- a+='</g>';
+ const restingArm = `<g data-layer="guide-left-arm">
+<path fill="#686A87" d="M49 147 Q32 141 26 166 L10 231 Q6 250 24 257 L46 266 L51 247 L32 236 L52 178Z"/>
+<path fill="#F7F4E9" d="M46 244 L53 247.5 L49 267.5 L42 265.1Z"/>
+<path fill="#E4AF96" d="M50 249 L62 248 Q67 247 72 250 L83 255 C86 258 83 260 80 259 L69 256 L83 263 Q86 267 81 267 L77 266 Q79 270 74 270 L70 269 Q71 273 66 272 L62 271 Q62 274 58 273 L48 266Z"/>
+<path d="M69 256L63 256 M77 266L65 261 M70 269L61 265 M62 271L56 268" stroke="#C88770" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+</g>`;
+ const presentingArm = `<g data-layer="guide-right-arm">
+<path fill="#85849D" d="M99 144 C114 141 121 150 130 167 L154 204 Q159 198 166 193 L192 171 Q200 178 205 190 L168 226 C159 235 149 236 141 225 L103 182 Z"/>
+<path fill="#767592" d="M148 215 Q149 207 154 204 Q151 208 148 215 Z"/>
+<path fill="#E4AF96" d="M194 173 L204 166 C208 163 208 160 210 156 L215 145 C216 142 220 143 220 147 C220 150 218 153 217.5 156 Q218 158 222 157 L232 154 L245 146 Q249 143 250.5 145.5 Q251 147 249 149 L241 155 L253 148 C256 146 259 149 256 152 L246 160 L250 158 C254 156 256 159 253 162 L244 169 Q246 171 243 173 L232 178 C225 181 217 178 212 181 L204 187 Z"/>
+<path fill="none" stroke="#C88770" stroke-width="1.25" stroke-linecap="round" d="M241 155 L234 159 L227 161 M246 160 L237 165 L231 166 M244 169 L237 171 L231 172 M217 157 Q216 162 221 166"/>
+<path fill="#F7F4E9" d="M191.8 171 L195 168.5 Q204 175 208 187.5 L204.8 190.2 Q200 178 191.8 171Z"/>
+</g>`;
+ const loweredArm = `<g data-layer="guide-right-arm">
+<path fill="#85849D" d="M99 144 C119 141 128 153 130 175 L137 211 Q140 226 139 248 L118 249 L113 211 L104 180Z"/>
+<path fill="#F7F4E9" d="M118 247 L139 245 L139.5 251 L119 253Z"/>
+<path fill="#E4AF96" d="M121 252 L137 251 Q137 257 140 262 L146 272 C148 276 145 278 142 275 L137 269 L140 287 C140 291 136 292 135 288 L134 284 L134 292 C133 296 129 295 129 292 L128 287 L127 291 C126 294 123 293 123 290 L122 284 Q121 289 118 286 Q117 285 117 275 C116 265 121 260 121 252Z"/>
+<path stroke="#C88770" stroke-width="1.15" stroke-linecap="round" fill="none" d="M134 284 L132 273 M128 287 L126 274 M122 284 L121 275 M137 269 Q134 266 134 263"/>
+</g>`;
+ const restAngle = sceneTalking ? 1.4*Math.sin(sceneTime*1.7) : 0;
+ const gestureAngle = sceneTalking ? 4*Math.sin(sceneTime*2.1)+1.5*Math.sin(sceneTime*3.7) : 0;
+ const armAngle = pose ? gestureAngle : gestureAngle*0.35;
+ a+=`<g transform="rotate(${restAngle} 41 156)">${restingArm}</g>`;
+ a+=`<g transform="rotate(${armAngle} 106 154)">${pose ? presentingArm : loweredArm}</g>`;
  return group('guide',x,y+Math.sin(sceneTime*1.5)*.6,scale,a);
 }
 function emphasis(x,y,rx,ry){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#C1A061" stroke-width="4" stroke-dasharray="8 7"/>`;}
