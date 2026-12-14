@@ -296,12 +296,15 @@ function guideAdult({x=80,y=215,scale=.88,pose=1,blink=sceneBlink}={}){
 <path fill="#E4AF96" d="M50 249 L62 248 Q67 247 72 250 L83 255 C86 258 83 260 80 259 L69 256 L83 263 Q86 267 81 267 L77 266 Q79 270 74 270 L70 269 Q71 273 66 272 L62 271 Q62 274 58 273 L48 266Z"/>
 <path d="M69 256L63 256 M77 266L65 261 M70 269L61 265 M62 271L56 268" stroke="#C88770" stroke-width="1.1" fill="none" stroke-linecap="round"/>
 </g>`;
+ const elbowBend=sceneTalking ? -4+5.2*Math.sin(sceneTime*1.8)+1.8*Math.sin(sceneTime*3.1) : 0;
  const presentingArm = `<g data-layer="guide-right-arm">
-<path fill="#85849D" d="M99 144 C114 141 121 150 130 167 L154 204 Q159 198 166 193 L192 171 Q200 178 205 190 L168 226 C159 235 149 236 141 225 L103 182 Z"/>
+<path fill="#85849D" d="M99 144 C114 141 121 150 130 167 L166 207 Q174 221 161 230 Q147 238 139 223 L103 182 Z"/>
+<g transform="rotate(${elbowBend} 153 216)">
+<path fill="#85849D" d="M144 205 L192 171 Q200 178 205 190 L164 228 Q151 238 143 226 Q135 216 144 205 Z"/>
 <path fill="#767592" d="M148 215 Q149 207 154 204 Q151 208 148 215 Z"/>
 <path fill="#E4AF96" d="M194 173 L204 166 C208 163 208 160 210 156 L215 145 C216 142 220 143 220 147 C220 150 218 153 217.5 156 Q218 158 222 157 L232 154 L245 146 Q249 143 250.5 145.5 Q251 147 249 149 L241 155 L253 148 C256 146 259 149 256 152 L246 160 L250 158 C254 156 256 159 253 162 L244 169 Q246 171 243 173 L232 178 C225 181 217 178 212 181 L204 187 Z"/>
 <path fill="none" stroke="#C88770" stroke-width="1.25" stroke-linecap="round" d="M241 155 L234 159 L227 161 M246 160 L237 165 L231 166 M244 169 L237 171 L231 172 M217 157 Q216 162 221 166"/>
-<path fill="#F7F4E9" d="M191.8 171 L195 168.5 Q204 175 208 187.5 L204.8 190.2 Q200 178 191.8 171Z"/>
+<path fill="#F7F4E9" d="M191.8 171 L195 168.5 Q204 175 208 187.5 L204.8 190.2 Q200 178 191.8 171Z"/></g>
 </g>`;
  const loweredArm = `<g data-layer="guide-right-arm">
 <path fill="#85849D" d="M99 144 C119 141 128 153 130 175 L137 211 Q140 226 139 248 L118 249 L113 211 L104 180Z"/>
@@ -341,52 +344,38 @@ add(`
 <linearGradient id="wood" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#f5dbb8"/><stop offset="1" stop-color="#eac297"/></linearGradient>
 <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#98aeb3"/></pattern>
 `)
-g('office');
-r(0,0,1300,1000,'#e9f0ef');
-r(0,0,975,505,'url(#glass)');
-p('M0 347 L0 254 H135 V318 H180 V270 H222 V198 H300 V312 H350 V266 H395 V359 H545 V302 H685 V218 H755 V262 H785 V143 H841 V301 H921 V266 H975 V520 H0Z','#c7dee2');
-for(const [x,y,n] of [[236,216,3],[798,164,5],[695,232,3],[80,268,3]])for(let i=0;i<n;i++)r(x,y+i*19,35,6,'#d9eaeb',1);
-p('M0 423 Q60 337 150 372 C171 306 243 326 279 364 Q324 337 389 380 Q470 303 548 392 Q608 362 690 399 Q756 315 812 346 Q877 289 949 349 L975 341 V515 H0Z','#b4d2d0');
-p('M0 440 Q70 385 130 417 Q170 391 225 428 Q310 357 410 428 Q510 346 640 433 Q790 382 856 411 Q914 374 975 401 V535 H0Z','#a3c4c1');
-p('M0 244 L251 0 H384 L0 389Z M487 0 H545 L73 505 H16Z M987 0 V132 L647 505 H531Z','#ffffff38');
-for(let x of [153,496,872]){r(x,0,10,515,'#a5bfc5');r(x-4,0,5,515,'#f4f9f7')}
-r(948,0,24,523,'#afc9ce');r(948,0,7,520,'#f7fcf9');
-r(0,499,971,15,'#9cb7bf');r(0,498,972,6,'#fdfefa');
-r(0,549,1200,12,'#c4d5d6');r(0,561,1250,502,'url(#floor)');
-p('M0 605L207 561H431L0 696Z M650 561H852L278 1000H60Z','#ffffff52');
-line('M0 742H1300 M0 946H1300 M262 561L-8 1000 M752 561L989 1000 M991 561L1380 924','#cfdede',2);
-end();
-g('floor-shadows');
-p('M114 754L444 560H755L1026 806L752 924L483 840L351 875Z','#698c991a');
-e(391,826,202,67,'#6c8f9929');
-e(395,830,154,44,'#6c8f991a');
-end();
 g('desk-frame');
-for(const [x,y] of [[-74,95],[68,95],[-74,28],[68,28]]){
- const [a,b]=at(x+3,y+3); e(a,b+1,27,8,'#96aeb34d');
- box(x+.3,y+.2,0,5.4,5.6,1.8,'#506776','#4e636e','#405563');
- box(x,y,1.6,6,6,68.9,'#bbcbd0','#a8bcc4','#738d9a');
+for(const x of [-74,67]){
+ poly('#45535b30',[x-3,23,0],[x+13,23,0],[x+13,110,0],[x-3,110,0]);
+ box(x,26,0,8,76,1.6,'#405160','#314553','#263f49');
+ box(x,26,1.6,8,76,4,'#769098','#4f6c78','#405b68');
+ for(const y of [26,94]){
+   box(x,y,5,8,8,66,'#9badaf','#587681','#385461');
+   box(x+1,y-.05,6,1,1,63,'#92a7ab','#84a0a8','#668089');
+ }
+ box(x,26,63,8,76,7,'#557681','#446471','#334f59');
 }
-box(-71,95,57,143,3,12,'#b6c9d0','#94aeb9','#869ea9');
-box(69,32,64,4,64,6,'#8aa3ae','#95a9b0','#849eab');
+box(-71,95,53,141,4,16,'#687e87','#678792','#455d67');
+box(-71,27,65,142,3,5,'#49656c','#39545e','#274450');
 end();
 g('legs');
 function shoe(x,y){
  g('sneaker'+x,'translate('+x+' '+y+')');
- p('M-16 12 Q-42 21 -22 32 Q6 47 61 14 Q89 0 72 -9 Q58 -16 35 -14Z','#869ea64a');
+ p('M-18 18 Q-42 28 -21 34 Q6 47 61 14 Q89 0 72 -9 Q58 -16 35 -14Z','#869ea64a');
  p('M-19 -11 L17 -24 Q30 -17 51 -24 C75 -31 88 -14 73 -3 L13 28 Q-18 39 -22 20Z','#627987');
  p('M-19 -14 L17 -28 Q31 -23 52 -29 C75 -36 87 -20 72 -8 L12 21 Q-18 33 -22 15Z','#f6f3e8');
  p('M-19 -14 L13 -27 L36 -28 Q52 -31 62 -24 L24 -3 Q8 11 -22 6Z','#e0e5de');
  p('M-18 -7 Q-6 0 9 -7 L33 -19 Q25 -19 14 -22 L-15 -17Z','#bdcecc');
  line('M24 -16L36 -12 M32 -21L45 -16 M41 -25L54 -21','#fffef5',3.3);end();
 }
-p('M309 563 Q318 546 365 545 L455 517 Q487 505 503 518 Q513 527 514 551 L523 716 L477 729 L453 587 L379 631 L320 623Z','#35455e');
-p('M473 703L520 694 L523 716 L477 730Z','#65728a');shoe(501,736);
-p('M363 572 Q402 568 431 561 L529 544 Q564 539 578 560 Q585 572 585 589 L592 748 L544 761 L524 615 Q462 658 382 650 L342 625Z','#455c7a');
-p('M372 638 Q463 638 524 601 L531 591 L538 646 L524 617 Q469 653 413 657Z','#364962');
+p('M314 558 Q353 524 386 527 L469 511 Q506 509 506 538 L502 717 L456 727 L445 576 L368 604Z','#263b54');
+p('M455 700L502 691 L503 715 L458 726Z','#65728a');shoe(480,732);
+p('M288 532 C271 578 303 609 365 617 Q396 627 455 606 L523 585 L545 765 L592 751 L590 567 Q589 532 551 530 L416 546 L380 516Z','url(#navy)');
+p('M366 611 C451 605 502 567 531 570 L541 639 L524 586 Q422 631 371 619Z','#2c425c');
+line('M572 565 L578 725','#50657e',2);
 p('M540 733L591 721 L593 747 L545 762Z','#77879d');shoe(569,768);end();
 g('table');
-box(-78,24,70,156,80,3,'url(#wood)','#c7966f','#b8835c');
+box(-78,24,69.1,156,80,3.9,'url(#oak)','#c7966f','#b8835c');
 g('grain',plane(0,104,73));
 line('M-78 11 Q-61 10 -29 11 T40 10 M-76 63 Q-47 64 -25 63 M28 68 H74 M38 19 L78 19 M-72 50L-50 50 M-30 38L10 38','#c787542b',.5);
 r(-77.8,79.15,155.6,.85,'#ffead0');end();end();
@@ -394,7 +383,7 @@ r(-77.8,79.15,155.6,.85,'#ffead0');end();end();
 g('desk-blotter',plane(0,59,73.1));
 r(-32,0,69,31,'#ab9073',2.5);r(-32,-.45,69,31,'#77999d',2.5);
 r(-31.5,.05,68,30,'#91b1b0',2);end();
-g('notebook',plane(53,68,73.25)+' rotate(-9)');
+g('notebook',plane(56,74,73.25)+' rotate(-9)');
 r(-9,-1,19,24,'#bf966e',1);r(-10,-2,19,24,'#476b78',.8);
 r(-9.5,-2.8,18.1,24,'#faf5df',.6);r(-10,-3.2,18,24,'#608a91',.7);
 r(4,-3.2,.7,24,'#365461');r(-7,1,8,2,'#e1e9d7',.4);r(10.7,0,1.15,17,'#305260',.5);r(10.7,1,1.15,2,'#d3ac5b');end();
@@ -416,7 +405,7 @@ g('display');
 g('stand-base',plane(0,90,73.3));
 r(-13,-1,28,22,'#94683e40',2);r(-13,0,26,20,'#344e5c',2);r(-13,-1.2,26,20,'#6f8994',2);
 end();
-box(-3,80,74,6,4,23,'#647d89','#617e8d','#3e5865');
+box(-3,80,73.6,6,4,27,'#647d89','#617e8d','#3e5865');
 end();g('monitor-back',face(-31,79.8,124.6));
 r(0,0,62,36,'#203d4a',1.6);end();
 g('monitor');
@@ -460,7 +449,7 @@ p('M8 -15 Q5 -18 10 -20 L15 -22 Q20 -23 20 -19 L12 -15 Q10 -14 8 -15Z','#385865'
 line('M10 -18L16 -21','#799298',1.65);
 end();
 g('chair-base');
-for(const [u,v] of [[277,790],[459,774],[513,845],[354,885],[227,839]]){
+for(const [u,v] of [[277,790],[429,774],[513,845],[354,885],[227,839]]){
  e(u+2,v+13,20,5,'#8da5b171');
  p('M365 754 Q'+((u+365)/2)+' '+(v-36)+' '+u+' '+(v-19),'none','#415b68',14);
  line('M365 750L'+u+' '+(v-24),'#708793',7);
@@ -470,9 +459,8 @@ for(const [u,v] of [[277,790],[459,774],[513,845],[354,885],[227,839]]){
 r(350,642,30,125,'#384f5d',8);r(355,646,20,78,'#9eb4bd',3);r(356,646,6,78,'#d4e0df',3);r(348,714,34,46,'#526d7a',6);
 p('M296 635 L365 673 L427 643 V626 H325Z','#263e4c');end();
 g('seat');
-p('M212 586 Q201 609 238 621 L350 670 Q373 681 405 665 L506 615 Q525 603 507 579 L365 540Z','#344f5d');
-p('M209 583 Q212 571 242 558 L338 507 Q350 500 379 514 L504 567 Q530 588 498 604 L398 655 Q381 664 361 657 L229 604 Q208 596 209 583Z','#6a838e');
-p('M244 572 Q305 546 366 542 L425 557 Q462 553 503 547 L516 597 L465 619 Q404 659 348 641 L266 606Z','#425a77');
+p('M212 586 Q201 609 238 621 L350 670 Q373 681 405 665 L493 621 Q519 608 501 583 L365 540Z','#344f5d');
+p('M209 583 Q212 571 242 558 L338 507 Q350 500 379 514 L504 567 Q530 588 498 604 L398 655 Q381 664 361 657 L229 604 Q208 596 209 583Z','#678d98');
 line('M408 660L435 681L462 669','#344a56',8);line('M449 671L472 660','#253e4b',11);
 end();
 g('far-arm');g('left-sleeve');
@@ -481,9 +469,9 @@ p('M308 390 Q298 432 322 441 Q351 456 405 440 L476 414 L465 391 L374 406 L341 39
 end();g('left-fingers');p('M440 400 L469 385 L480 378 Q485 375 494 374 L507 373 Q513 373 515 377 L520 378 Q525 380 526 384 L529 385 Q534 386 534 391 L533 394 Q530 397 527 393 L523 391 L513 395 L504 403 L513 401 Q521 401 519 408 L501 414 Q492 417 483 414 L467 422 L442 423Z','#e5aa8d');
 line('M515 377 Q503 376 496 381 M526 384 Q515 381 505 387 M523 391 L517 390 L511 393 M504 403 L496 403','#b97e68',1.5);end();end();
 g('torso');
-p('M326 312 Q358 294 385 308 L443 340 Q468 353 469 389 L476 418 Q488 449 467 485 Q452 506 454 541 L469 549 Q420 582 375 574 L273 550 Q298 482 300 425 L299 365 Q298 330 326 312Z','#518689');
-p('M385 556 Q433 522 434 467 Q414 432 423 393 L456 375 Q461 385 468 402 L474 422 Q489 451 465 486 Q449 525 461 538 L469 549 Q445 570 397 573Z','#38676d');
-p('M301 363 Q301 320 347 310 L373 313 Q333 334 331 385Z','#6b9d9b');
+p('M336 308 Q350 300 381 307 C423 320 454 336 465 371 Q484 411 470 448 C459 484 459 507 468 534 Q418 560 370 557 L280 536 C299 470 282 417 293 354 Q299 320 336 308Z','url(#shirt)');
+p('M396 551 Q441 521 431 469 Q415 421 435 378 L456 353 Q486 401 470 448 Q454 497 468 534Z','#2c696b');
+p('M298 363 Q305 319 340 313 L364 321 Q321 329 312 385Z','#579b97');
 p('M342 311 L358 259 L405 280 L399 332 Q374 336 342 311Z','#df9f82');
 p('M350 293L360 260L405 285 L401 318 Q370 314 350 293Z','#c4836f');
 p('M335 310 L342 304 Q371 330 402 324 L403 336 Q359 338 335 310Z','#35676b');
@@ -509,13 +497,13 @@ p('M198 452 Q213 517 282 539 Q335 544 370 510 L373 532 Q351 563 296 566 L296 610
 line('M276 548 Q311 567 353 538 M278 556 L278 583','#486674',4);
 end();
 g('armrest');
-p('M417 612 V506 L434 498 V601Z','#344b59');line('M427 533 V587','#668592',4);
+p('M417 635 V506 L434 498 V631Z','#344b59');line('M427 533 V621','#668592',4);
 p('M387 509 L468 471 Q482 466 491 477 L491 487 L409 528 Q392 531 387 521Z','#324b58');
 p('M387 511 L467 470 Q481 465 491 476 L411 517 Q392 523 387 511Z','#637f8a');
 end();
 g('near-arm');g('lower-arm');
 p('M437 413 L484 407 L492 455 Q513 446 535 432 L550 425 L566 445 L501 486 Q476 501 456 480 Q446 468 437 413Z','#e8ab8b');
-p('M447 443 Q459 485 483 482 Q511 469 553 441 L559 449 L501 486 Q470 504 455 478Z','#d9987e');
+p('M451 453 Q467 493 493 480 L531 462 L501 486 Q470 504 455 478Z','#d9987e');
 end();g('sleeve');p('M414 361 Q433 336 453 351 Q476 365 480 395 L487 420 Q460 437 430 436 L417 402 Q407 380 414 361Z','#538c8c');
 p('M414 362 Q436 336 455 354 Q429 347 422 387 L428 424 Q398 390 414 362Z','#609795');
 line('M430 430 Q458 431 485 414','#407477',3);
@@ -552,12 +540,12 @@ function head(tilt,turn=0,headset=0){
  return wrap(rotate(tilt,376,300),fade(1-ramp(turn,.64,.36),use('dana-head')+eye)+fade(turn,away)+fade(headset,phones));
 }
 function screensOnTable(n,t,feedback){
- const tf='matrix(3.72 1.55 0 4.6 539.58 77.41)';
+ const tf='matrix(3.72 1.55 0 4.6 539.58 77.87)';
  if(n===10){
    const center=ramp(t,9.6,2.1);
    const appear=ramp(t,3.9,.85);
    function desktop(x,y,slant){
-     return rect(x-48,y+146,96,10,'#53727c',4)+rect(x-9,y+78,18,70,'#68838f',2)+
+     return wrap(shift(x,y+140),path("M-56 -10L-12 -27L57 0L13 17Z","#45606a")+path("M-56 -14L-12 -31L57 -4L13 13Z","#74909a"))+rect(x-10,y+42,20,95,"#496673",2)+rect(x-8,y+44,4,87,"#94aeb3",1)+
        use('monitor',`matrix(2.96 ${slant} 0 3.92 ${x-92} ${y-70-31*slant})`);
    }
    return desktop(652-94*center,190-39*center,1.18)+fade(appear,desktop(844-94*center,263-39*center,.54));
@@ -567,15 +555,18 @@ function screensOnTable(n,t,feedback){
  return use('display')+use('monitor-back')+wrap(tf,use('monitor')+(n===11?reading:''));
 }
 function phoneGesture(t){
- const reach=ramp(t,.1,.72)-ramp(t,3.35,.72);
- const lift=ramp(t,.84,1.1)-ramp(t,2.36,1);
- const x=548+124*reach-269*lift, y=442+61*reach-226*lift;
- const elbowX=478+70*reach-53*lift, elbowY=468+10*reach-79*lift;
- const angle=rotate(-32*reach+11*lift,442,366);
- const palm=use('right-fingers',shift(x,y)+' rotate('+(-112*lift+23*reach)+') translate(-560 -438)');
- const phone=use('phone',`matrix(${3.72+.55*lift} ${1.55-2*lift} ${-3.55+4.05*lift} ${1.64+2.9*lift} ${704-307*lift} ${490-259*lift})`);
- const arm=path(`M444 368 L${elbowX} ${elbowY} L${x} ${y}`,'none','#e8ab8b',32);
- return arm+use('sleeve',angle)+phone+palm;
+ const reach=ramp(t,.1,.82)-ramp(t,3.98,.85);
+ const up=ramp(t,.94,1.32)-ramp(t,2.76,1.2);
+ const arc=Math.sin(up*Math.PI);
+ const phoneX=mix(701,392,up)+83*arc;
+ const phoneY=mix(492,228,up)-30*arc;
+ const phone=use('phone',`matrix(${3.72+.4*up} ${1.55-2.4*up} ${-3.55+4.35*up} ${1.64+2.8*up} ${phoneX} ${phoneY})`);
+ const x=mix(550,phoneX-34+47*up,reach);
+ const y=mix(443,phoneY+15+48*up,reach);
+ const ex=476+reach*65-48*up+32*arc,ey=470+reach*12-78*up-15*arc;
+ const arm=limb(445,368,ex,ey,22,19,'#e5a487')+limb(ex,ey,x,y,19,13,'#e8ab8b');
+ const grip=wrap(shift(x,y)+rotate(-121*up+20*reach+2.6*Math.sin(t*10)*pulse(t,10.5,14.1),0,0)+' scale(.88) translate(-549 -440)',use('right-fingers'));
+ return arm+use('sleeve',rotate(-32*reach+13*up,442,366))+phone+grip;
 }
 function workstation(n,t,feedback){
  const stretch=n===11?(feedback?1-ramp(t,.4,1.35):ramp(t,2.3,1.7)):0;
@@ -585,188 +576,337 @@ function workstation(n,t,feedback){
  const posture=n===2?pulse(t,18.5,20.2):n===18?pulse(t,16.9,18.7):0;
  const lean=6.5*stretch-3.6*rest-3*posture+.55*breathing;
  const keyboard=use('keycaps','matrix(3.72 1.55 -3.55 1.64 551.95 406.04)');
- const distance=n===2?95*(1-ramp(t,17.3,1.7)):0;
- const leftTap=sceneTalking&&!rest&&n!==12?3*Math.sin(t*9):0;
+ const distance=n===2?95:0;
+ const leftTap=sceneTalking&&!rest&&(n!==12||t>10.4)?3*Math.sin(t*9):0;
  const rightTap=sceneTalking&&!rest?3.3*Math.sin(t*10.5+1):0;
  const torso=wrap(rotate(lean,364,551),use('torso')+head(-lean*.73+.95*Math.sin(t*1.24)-7*rest,rest,n===12?pulse(t,10.1,14.2):0));
- const nearArm=n===12?phoneGesture(t):wrap(shift(-14*relax,17*relax),use('lower-arm')+use('right-fingers',rotate(rightTap,540,443)))+use('sleeve',rotate(lean*.42,369,541));
- const leftArm=wrap(shift(-14*relax,10*relax),use('left-sleeve')+use('left-fingers',rotate(leftTap,465,398)));
+ const nearArm=n===12?phoneGesture(t):wrap(rotate(lean*.53,369,541),
+    wrap(rotate(34*relax,470,467),use('lower-arm')+use('right-fingers',rotate(rightTap+6*relax,540,443)))+use('sleeve'));
+ const leftArm=wrap(shift(-34*relax,15*relax),use('left-sleeve')+use('left-fingers',rotate(leftTap,465,398)));
  const adjustRest=n===5?20*(1-ramp(t,1.8,1.4))+10*pulse(t,10.3,11.6):0;
  const highlights=n===17?cue(331,501,110,130,pulse(t,3.2,4.1))+cue(555,752,119,62,pulse(t,4.1,5.5))+cue(561,433,128,68,pulse(t,6,7.9))+cue(662,209,171,154,pulse(t,8.9,10.6)):'';
  const extra=n===2?cue(626+distance,467+distance*.416,45,33,pulse(t,5.1,7.3)):n===5?cue(440,496+adjustRest,82,47,pulse(t,.6,4.9)):'';
- return use('floor-shadows')+use('desk-frame')+use('legs')+use('table')+use('desk-blotter')+
-   (n===2&&distance>5?'':use('notebook'))+(n===12||n===2?'':use('phone','matrix(3.72 1.55 -3.55 1.64 725 493)'))+
-   (n===10?'':use('plant','translate(906 430)'))+screensOnTable(n,t,feedback)+keyboard+
-   use('mouse',shift(626+distance,467+distance*.416))+use('chair-base')+use('seat')+
-   use('armrest','translate(-127 -54) '+shift(0,adjustRest))+leftArm+torso+use('chair-back')+
+ return shadow(532,745,433,104,'#30424c14')+shadow(509,749,62,12)+shadow(604,791,67,13)+shadow(360,832,186,48)+use('desk-frame')+use('chair-base')+use('seat')+use('legs')+use('table')+use('desk-blotter')+
+   (n===2&&distance>5?'':use('notebook'))+(n===12||n===2?'':use('phone','matrix(3.72 1.55 -3.55 1.64 717 504)'))+
+   (n===10?'':use('plant','translate(898 420) scale(.86)'))+screensOnTable(n,t,feedback)+keyboard+
+   use('mouse',shift(626+distance,467+distance*.416))+
+   use('armrest','translate(-127 -54) '+shift(0,adjustRest))+leftArm+torso+use('chair-back','translate(-30 0)')+
    use('armrest',shift(0,adjustRest))+nearArm+highlights+extra;
 }
 
-function topHand(x,y,side,typing,stretch){
- const skin='#e8ad8d', shadow='#bf7c67';
- const arm=path(`M${-45-stretch} 320 Q${-40-stretch*.46} 165 -31 11 L28 10 Q${45-stretch*.46} 165 ${53-stretch} 320Z`,skin)+
- path(`M${-59-stretch} 320 L${-50-stretch*.52} 175 L${48-stretch*.52} 170 L${65-stretch} 320Z`,'#528489');
- const palm=path('M-31 30 Q-35 -7 -44 -36 L-65 -67 Q-70 -79 -61 -80 Q-55 -80 -43 -68 L-34 -61 L-34 -87 L30 -76 Q46 -52 31 -12 L28 28Z',skin);
- let fingers='';
- for(const [i,len] of [99,111,101,83].entries()){
-   const xx=-26+i*18, tip=-len+typing*5*Math.sin(sceneTime*10+i*2);
-   fingers+=line(xx,-54,xx+(i-1)*3,tip,shadow,17)+line(xx,-51,xx+(i-1)*3,tip+1,skin,15.6);
-   fingers+=ellipse(xx+(i-1)*3,tip+3,4.7,6,'#f6c8b0');
+function roomArt(){
+ let content='';
+ const put=x=>content+=x;
+ put(`<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7e5ef"/><stop offset="1" stop-color="#fff9e8"/></linearGradient>
+ <linearGradient id="wall" x2="1" y2=".3"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#edeadf"/></linearGradient>
+ <linearGradient id="ground" x2=".3" y2="1"><stop stop-color="#d8d7cc"/><stop offset="1" stop-color="#eae9e0"/></linearGradient>
+ <linearGradient id="oak" x2=".18" y2="1"><stop stop-color="#f7ddb6"/><stop offset="1" stop-color="#e8b57e"/></linearGradient>
+ <linearGradient id="shirt" x2=".9" y2=".5"><stop stop-color="#377374"/><stop offset="1" stop-color="#489491"/></linearGradient>
+ <linearGradient id="navy" x2=".25" y2="1"><stop stop-color="#445772"/><stop offset="1" stop-color="#344764"/></linearGradient>
+ <pattern id="weave" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#526975"/><path d="M0 1H6 M2 0V5" stroke="#7a939c" stroke-width=".7"/></pattern>
+ <filter id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>`);
+ put(rect(0,0,1200,800,'url(#wall)'));
+ put(rect(0,405,1200,395,'url(#ground)'));
+ put(rect(0,388,1200,16,'#fdfaf0')+rect(0,404,1200,5,'#bac5c1'));
+ for(let i=-3;i<6;i++)put(line(520+175*i,411,420+312*i,800,'#c2c7bc85',1.6));
+ for(let y of [508,654])put(line(0,y,1200,y,'#c4c9c092',1.6));
+ put(path('M0 521L215 409H726L297 800H0Z M796 409H875L444 800H359Z','#fffbe860'));
+ put('<g transform="scale(.87 .74)">');
+ put(rect(28,0,700,300,'#c8d5d2',3)+rect(40,0,676,283,'url(#sky)'));
+ put(ellipse(194,85,42,42,'#ffefd0'));
+ put(path('M42 195 Q134 111 221 168 Q377 79 536 169 Q609 111 716 158 V283H42Z','#c8dedc'));
+ for(const [x,y,w] of [[50,167,69],[125,126,57],[190,187,55],[304,112,72],[386,172,34],[450,140,59],[525,158,59],[603,81,71],[673,146,43]]){
+   put(rect(x,y,w,282-y,'#b2ced4'));
+   put(rect(x,y,11,282-y,'#a8c4cc'));
+   for(let j=y+12;j<244;j+=18)put(rect(x+17,j,w-23,6,'#d8e8e8',1));
  }
- return wrap(shift(x,y)+' scale('+side+' 1)',arm+palm+fingers+path('M-34 -50 Q-21 -58 -20 -68 M-14 5 Q0 9 13 5','none','#cf9077',1.6));
+ put(path('M40 251Q72 197 117 238 Q165 171 205 226Q262 171 326 228Q369 186 428 239Q521 169 563 231Q630 177 716 234V283H40Z','#8fbab3'));
+ put(path('M40 278 Q110 220 164 269Q266 226 349 265 Q446 219 517 258 Q616 215 716 255V283H40Z','#74a7a0'));
+ put(path('M53 0H170L40 195V30Z M545 0H650L437 283H336Z M680 0H710L510 283H481Z','#ffffff32'));
+ for(const x of [41,243,463,693])put(rect(x,0,18,287,'#8ea9af')+rect(x,0,12,286,'#f8faf4'));
+ put(rect(23,283,713,13,'#fdfaf0',3)+rect(26,296,706,7,'#b4c5c2',2)+path('M26 303H732L701 320H26Z','#41616e12'));
+ put(rect(32,0,693,24,'#99b4b7')+rect(32,19,693,7,'#72949a'));
+ put(line(95,26,95,116,'#fffdf1',3)+rect(92,110,6,14,'#e2b26c',3));
+ put('</g><g transform="translate(215 8) scale(.82)">');
+ put(rect(884,58,194,213,'#30465917',2)+rect(877,50,194,213,'#aa8059',3)+rect(883,56,182,201,'#fffdf4')+rect(897,70,154,173,'#e4eee7'));
+ put(ellipse(1003,119,26,26,'#efb66b')+path('M897 195Q926 133 973 173Q1007 196 1051 143V243H897Z','#6da49b')+path('M897 212Q951 170 1002 204L1051 212V243H897Z','#385f6c'));
+ put('</g>');
+ put(rect(1111,0,109,388,'#e2e1d6'));
+ for(let i=1122;i<1200;i+=15)put(rect(i,0,6,388,'#c5b391',1));
+ return content;
 }
-function overhead(n,t,feedback){
- const amount=n===7?ramp(t,.58,2.1):feedback?ramp(t,1.18,1.6):0;
- const mouseX=mix(618,531,amount);
- const hold=n===7?1-ramp(t,3.4,1.1)+pulse(t,5.7,7.3):1;
- const typing=sceneTalking?1:0;
- const rightX=mix(354,mouseX,hold);
- let scene=rect(-30,-40,820,715,'url(#wood)');
- for(let i=0;i<8;i++)scene+=path(`M-30 ${i*85} q196 5 378 0 t420 2`,'none','#c088502d',2);
- scene+=rect(117,23,264,65,'#bd976d',20)+rect(117,14,264,65,'#718894',17)+rect(212,-42,74,94,'#496474',8)+
- rect(18,132,692,300,'#81a7a7',22)+rect(25,139,678,286,'#9ebeba',18)+
- use('keycaps','translate(249 199) scale(10.45 11)')+
- use('phone','translate(610 26) rotate(78) scale(7)')+
- wrap(shift(mouseX,285),ellipse(4,7,48,79,'#668986')+rect(-44,-77,88,153,'#4a6671',42)+rect(-44,-84,87,151,'#e0e9e9',42)+
- rect(-43,-84,81,140,'#fcfcf5',40)+path('M0 -83V-13 M-42 -16 Q0 -9 40 -16','none','#a5babf',2.5)+rect(-6,-57,12,30,'#426270',6))+
- topHand(163,359,-1,typing,0)+topHand(rightX,359-11*hold,1,typing*(1-hold),hold*(mouseX-458));
- if(n===7&&t<3.2)scene+=fade(pulse(t,.1,2.9),path('M600 158H502 M521 141L502 158L521 175','none','#325d69',6));
- return scene;
+function shadow(x,y,w,h,c='#30404b27'){
+ return '<g filter="url(#soft)">'+ellipse(x,y,w,h,c)+'</g>';
+}
+const room=roomArt();
+function floorPlant(x,y,size=1){
+ return wrap(shift(x,y)+' scale('+size+')',shadow(5,1,69,10)+
+ use('plant','scale(1.44 1.55)')+path('M-50 -72L-41 -4Q4 16 41 -4L51 -72Q6 -50 -50 -72Z','#ce8056')+
+ path('M3 4Q23 5 41 -4L51 -72Q36 -63 15 -62Z','#b96548')+
+ path('M-50 -76Q-10 -59 50 -76','none','#e1986e',10));
 }
 
-function sideDesk(n,t,drop){
- const height=174+drop;
- const screen=wrap(shift(501,height),path('M0 0L13 2L19 137L5 137Z','#273f4e')+
-  use('monitor','matrix(1.34 -.14 .04 3.78 -80 10)')+
-  (n===9?fade(ramp(t,16.4,1),rect(-62,43,53,80,'#f6fbfa',3)+[0,1,2,3].map(i=>rect(-57,53+i*16,40,7,'#527987',2)).join('')):''));
- let furniture=ellipse(473,593,218,15,'#74959d25');
- for(const x of [305,614])furniture+=rect(x,359,19,234,'#97adb8',3)+rect(x+13,359,9,234,'#698394',2)+rect(x-2,588,26,7,'#496477',2);
- return furniture+rect(282,351,388,16,'#bc8962',3)+rect(280,344,392,13,'url(#wood)',3)+
-  path('M280 344L316 326H683L672 344Z','#efd1ac')+
-  rect(474,260,18,74,'#637d87',4)+rect(435,329,91,8,'#445f6a',4)+screen+
-  use('plant','translate(619 333) scale(.72)')+
-  use('keycaps','matrix(.86 0 -3.35 .96 380 326)')+use('mouse','translate(403 336) scale(.58 .48)')+
-  use('phone','translate(552 332) rotate(80) scale(1.4 2.7)');
-}
-function rollingChair(shiftX,seatY,angle,adjustment){
- let base=ellipse(190,600,146,14,'#6f959e34')+rect(180,seatY+22,21,535-seatY,'#546e7c',8)+rect(184,seatY+31,9,516-seatY,'#b3c4c8',4);
- for(const [x,y] of [[142,576],[262,575],[76,596],[298,595],[195,604]]){
-   base+=line(191,543,x,y-20,'#48616f',10)+ellipse(x,y-7,11,13,'#2a414e')+ellipse(x+2,y-7,5,7,'#758d97');
+function furnishings(t,n){
+ const raise=n===9?32*(1-ramp(t,2.05,1.65)):0;
+ const screenY=189+raise;
+ let a=shadow(747,646,333,35,'#47463d22');
+ // One steel frame on each side of the desk, including the floor runners.
+ for(const x of [642,905]){
+   a+=path(`M${x-15} 702l92 -46h42l-88 46Z`,'#36485024');
+   a+=rect(x+81,369,23,277,'#64818a',3)+rect(x+100,372,10,273,'#496773',2);
+   a+=path(`M${x} 679l84 -47h28l-85 47Z`,'#829ca4')+
+   path(`M${x+26} 679l86 -47v16l-86 47Z`,'#385460');
+   a+=rect(x,674,27,21,'#45606e',2)+rect(x,395,27,286,'#587784',1)+rect(x+20,392,9,294,'#334f60',1)+rect(x+2,411,3,258,'#78949f',1);
  }
- let seat=rect(105,16,180,20,'#354d5c',10)+rect(102,-6,184,34,'#647f8a',11)+
- path('M165 29L133 52L105 46','none','#435d69',6)+line(102,46,118,49,'#263d4b',10)+rect(142,32,90,12,'#2e4957',5);
- let back=path('M98 12Q94 -42 86 -101L75 -163Q75 -184 93 -184L128 -178 Q143 -172 143 -144 Q142 -96 156 -73 Q168 -49 152 -5Z','#3b5866')+
-  path('M91 -167L127 -160Q124 -110 140 -69L138 -18L113 -20Z','#698693')+
-  path('M91 -167L127 -160Q124 -110 140 -69L138 -18L113 -20Z','url(#mesh)')+
-  path('M125 -169Q132 -91 150 -76Q164 -52 149 -24','none','#587781',13);
- const supports=rect(180,-60+adjustment,13,80-adjustment,'#394f5d',5)+rect(149,-65+adjustment,96,11,'#526a76',5);
- return wrap(shift(shiftX,0),base+wrap(shift(0,seatY),wrap(shift(22,0)+rotate(angle,129,0),back)+seat+supports));
-}
-function sideShoe(x,y,tilt){
- return wrap(shift(x,y)+' rotate('+tilt+')',
- path('M-15 -9L12 -12Q24 1 49 5Q58 7 57 17L-18 17Q-20 4 -15 -9Z','#faf7ee')+
- path('M-18 13Q4 16 57 12V19Q5 23 -18 19Z','#536e7d')+
- path('M-16 -6L0 -8Q-1 5 12 9H-17Z','#ccdad8')+
- path('M13 -6L25 1 M19 -3L31 4 M25 0L37 6','none','#ced9d7',2));
-}
-// Use a bent knee between hip and planted foot. Only the free foot advances.
-function sideLeg(x,y,ankleX,ankleY,far,tilt){
- const dx=ankleX-x,dy=ankleY-y;
- const length=Math.hypot(dx,dy);
- const bend=Math.sqrt(Math.max(0,149**2-(length/2)**2));
- const kx=(x+ankleX)/2+bend*dy/length,ky=(y+ankleY)/2-bend*dx/length;
- const fabric=far?'#33485f':'#465d7c';
- return line(x,y,kx,ky,fabric,49)+ellipse(x,y,34,29,fabric)+
-  wrap(shift(kx,ky)+rotate(-Math.atan2(ankleX-kx,ankleY-ky)*180/Math.PI,0,0),path(`M-24 0 H24 L15 ${Math.hypot(ankleX-kx,ankleY-ky)} H-15Z`,fabric))+
-  line(kx,ky,ankleX,ankleY,fabric,31)+
-  wrap(shift(ankleX,ankleY),rect(-16,-19,32,13,'#8090a5',2))+sideShoe(ankleX,ankleY,tilt);
-}
-function sideArm(x,y,angle,far,release,swing,tap){
- const armX=x+(far?-13:15)+Math.sin(angle*Math.PI/180)*146;
- const armY=y-145;
- const elbowX=armX+17+swing*34, elbowY=armY+84;
- const wristX=mix(330-(far?20:0),elbowX+8+swing*43,release);
- const wristY=mix(333+tap,elbowY+76,release);
- const skin=far?'#c58a73':'#e5aa8b';
- const sleeve=far?'#3d7273':'#538d8b';
- const hand=path('M-6 -9 Q6 -14 17 -11 L32 -6 Q37 -3 35 1 L25 -1 L38 3 Q42 8 36 8 L26 6 L31 10 Q34 14 28 14 L18 10 L11 10 L-7 7Z',skin)+
- path('M25 -1L16 -4M26 6L15 2M18 10L12 6','none','#b77860',1.3);
- return line(armX,armY,elbowX,elbowY,skin,26)+line(elbowX,elbowY,wristX,wristY,skin,22)+
-  line(armX,armY,mix(armX,elbowX,.53),armY+44,sleeve,40)+
-  wrap(shift(wristX,wristY)+rotate(mix(0,72-swing*30,release),0,0),hand);
-}
-
-function sideScene(n,t,feedback){
- const walk=n===13||n===16||(n===15&&feedback);
- const begin=n===13?9.05:n===16?3.6:.85;
- const release=walk?ramp(t,begin-(n===16?1.4:.8),.76):0;
- const scoot=walk?ramp(t,begin-.52,.75):0;
- const stand=walk?ramp(t,begin,1.36):0;
- const beats=walk?Math.min(6,Math.max(0,(t-begin-1.36)/.59)):0;
- const step=Math.floor(beats), phase=beats-step;
- const stride=54;
- const seatY=439+(n===4?29*(1-ramp(t,.7,1.65)):0);
- const support=n===4?ramp(t,11.35,.72):n===6&&feedback?ramp(t,.6,1):0;
- const raised=(n===4?ramp(t,10.92,.45):n===6?1:0);
- const hipX=201-42*scoot+32*stand+stride*Math.min(5.25,beats);
- const hipY=mix(seatY-24,287,stand)+4*Math.cos(Math.PI*beats)**2*stand;
- const lean=n===3?11*(1-ramp(t,.55,1.5))-3*ramp(t,3.7,1.2)+4*pulse(t,17.5,18.8):0;
- const posture=walk?4*pulse(t,begin-2.7,begin-.8)+15*Math.sin(stand*Math.PI):lean;
- const angle=posture+.6*Math.sin(t*1.6);
- const fall=n===9?27*(1-ramp(t,2.15,1.42)):0;
- const swing=Math.sin(beats*Math.PI);
- function leg(far){
-   const first=far?1:0;
-   const completed=Math.max(0,Math.ceil((step-first)/2));
-   const from=completed?first+2*completed-1:0;
-   const moving=step<6&&step%2===first;
-   const progress=moving?ramp(phase,0,1):0;
-   const destination=step===5?5.45:step+1;
-   const k=step===6?(far?5.45:5):mix(from,destination,progress);
-   const x=mix(far?322:365,191+(far?-10:10),scoot)+k*stride;
-   const y=584-(far?7*(1-stand):0)-raised*(36-10*support)-(moving?29*Math.sin(Math.PI*phase):0);
-   return sideLeg(hipX,hipY,x,y,far,moving?14*Math.sin(phase*Math.PI*2):0);
- }
- let scene=sideDesk(n,t,fall)+rollingChair(-36*scoot-43*stand,seatY,n===3?-4*ramp(t,3.6,1.4):0,0);
- if(support>0)scene+=wrap(shift(0,26*(1-support)),fade(support,
-  path('M290 605L302 577H427L444 605Z','#486472')+
-  path('M302 577L327 567H442L427 577Z','#849aa2')+
-  line(323,587,409,587,'#afc2c7',3)));
- const tap=sceneTalking&&!release?1.8*Math.sin(t*9):0;
- scene+=leg(true)+leg(false)+sideArm(hipX,hipY,angle,true,release,swing,tap);
- scene+=wrap(shift(hipX,hipY)+rotate(angle,0,0)+' scale(.76) translate(-364 -551)',
-  use('torso')+head(fall*.26-angle*.52,0,0));
- scene+=wrap(shift(-36*scoot-43*stand,seatY),
-   rect(198,-76,13,85,'#344d5d',4)+rect(161,-85,94,12,'#3a5663',6)+rect(161,-86,94,5,'#72919a',3));
- scene+=sideArm(hipX,hipY,angle,false,release,-swing,-tap);
- if(n===3)scene+=cue(156,378,39,45,pulse(t,3.62,6.25));
- if(n===4)scene+=cue(130,480,46,30,pulse(t,.42,2.64));
- if(n===9)scene+=fade(pulse(t,2,6.4),path('M282 182H426','none','#bf8434',3)+ellipse(424,182,4,4,'#bf8434'));
- return scene;
-}
-
-function sceneLayers(n,t,feedback,done){
- sceneTime=t;
- sceneBlink=(t%4.6>1.85&&t%4.6<2.02)||(t%7.4>4.05&&t%7.4<4.17);
- sceneTalking=typeof document!=='undefined'&&document.getElementById('stage')?.classList.contains('speaking');
- const presenter=[1,17,18,19].includes(n);
- const side=[3,4,6,9,13,15,16].includes(n);
- const top=n===7||n===8;
- let a=use('office','translate(-40 58) scale(1.1 .80)');
- if(top)a+=wrap('translate(0 68)',overhead(n,t,feedback));
- else if(side)a+=wrap('translate(25 94) scale(1 .915)',sideScene(n,t,feedback));
- else {
-   const camera=presenter?'translate(132 100) scale(.579)':n===12?'translate(-112 46) scale(.845)':'translate(4 71) scale(.669)';
-   a+=wrap(camera,workstation(n,t,feedback));
- }
- if(presenter)a+=guideAdult({x:8,y:181,scale:.916,pose:!done});
+ a+=rect(632,385,377,51,'#607d86',2)+rect(464,388,465,24,'#334d5c',3);
+ a+=path('M417 380L501 336H1061L979 380Z','url(#oak)')+
+ path('M979 380L1061 336V352L979 398Z','#b57c51')+rect(417,380,562,18,'#cf9768',3)+rect(417,379,562,4,'#f9dfb5',2);
+ a+=path('M514 411H642V474H629L625 442Q620 417 514 418Z','#476572');
+ a+=line(656,390,954,390,'#c2885d',1.5)+line(475,387,567,387,'#bb7e50',1);
+ // The support and bezel overlap even at the highest adjustment.
+ a+=shadow(782,354,87,6)+path('M702 357L752 341H856L812 362H702Z','#344d59')+
+ path('M702 352L750 338H853L807 357H702Z','#6e8892')+rect(744,260,27,89,'#365563',4)+rect(746,263,15,86,'#718e97',3)+
+ rect(739,screenY+64,29,51,'#354f60',5);
+ const enlarged= n===9?ramp(t,16.2,.85):0;
+ a+=wrap(shift(803,screenY),
+  path('M-143 3L-133 -1L6 -5Q16 -5 16 6V121Q16 128 7 128L-138 133Z','#253e4d')+
+  use('monitor','matrix(2.40 -.10 0 3.67 -143 2.5)')+
+  fade(enlarged,rect(-126,28,118,90,'#f6f9f6',3)+[0,1,2,3].map(i=>rect(-119,40+i*19,i===2?69:94,7,i?'#98b4ba':'#397a83',3)).join('')));
+ a+=use('plant','translate(948 347) scale(.72)')+use('phone','matrix(3.55 -.08 -2.6 1.28 878 355)');
+ a+=path('M437 377L500 344H680L630 377Z','#7a9c9d');
+ a+=path('M450 367 L507 345H623L579 367V374H450Z','#293f4b')+
+ use('keycaps','matrix(3.03 0 -3.05 1.44 556 347)')+
+ use('mouse','translate(628 360) scale(.94 .65)');
  return a;
 }
-function studioScene(n,{t=0,feedback=false,done=false}={}){
- return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720" stroke-linecap="round" stroke-linejoin="round">'+art+'<g data-frame="">'+sceneLayers(n,t,feedback,done)+'</g></svg>';
+function chairProfile(cx,y,backAngle,restY){
+ let base=shadow(cx,683,177,19);
+ const x=cx;
+ base+=rect(x-15,y+23,30,633-y,'#334d5a',7)+rect(x-11,y+40,19,552-y,'#94a9b0',4)+rect(x-17,582,34,46,'#496675',7);
+ for(const [offset,ground] of [[-74,659],[61,660],[-145,692],[106,687],[3,707]]){
+   const dx=x+offset;
+   base+=ellipse(dx,ground,23,4,'#374f592f')+path(`M${x} 609Q${x+offset*.68} ${ground-47} ${dx} ${ground-30}`,'none','#385361',14)+
+   line(x,604,dx,ground-34,'#718b95',5)+rect(dx-6,ground-32,12,20,'#344c5a',3)+rect(dx-16,ground-29,29,29,'#263e4c',12)+ellipse(dx+5,ground-15,11,14,'#455f6b')+ellipse(dx+5,ground-15,6,7,'#a2b4ba');
+ }
+ const back=path('M-116 3L-150 -204Q-155 -237 -128 -238L-76 -235Q-55 -233 -55 -212L-53 -138C-53 -85 -28 -81 -37 -34L-47 1Z','#304c5a')+
+ path('M-109 -14L-136 -206Q-137 -225 -120 -225L-78 -222Q-68 -220 -68 -202L-66 -140C-66 -88 -46 -81 -51 -43L-59 -15Z','url(#weave)')+
+ path('M-119 -17L-64 -29M-105 -93L-55 -101','none','#3a5663',10)+
+ path('M-71 -229 Q-54 -222 -55 -192L-51 -135Q-52 -114 -39 -84Q-31 -63 -42 -43','none','#647f87',11);
+ const seat=path('M-115 -5Q-62 -22 47 -11L103 -9C135 -8 136 23 111 28L-96 28Q-129 20 -115 -5Z','#557988')+
+ path('M-115 12Q-54 24 121 12Q126 32 106 34H-91Q-115 31 -115 12Z','#344f5b')+
+ path('M-89 34H66L43 49H-59Z','#273e4c')+path('M-38 39L-77 64L-111 57','none','#506976',7)+line(-113,57,-89,62,'#263c4b',11);
+ return base+wrap(shift(x,y),wrap(shift(11,0)+rotate(backAngle,-73,0),back)+seat+rest(-23,restY+4));
 }
-if(typeof window!=='undefined')window.drawFrame=sceneLayers;
+function rest(x,y){
+ return wrap(shift(x,0),rect(0,y+6,16,19-y,'#2e4e5b',4)+rect(4,y+11,4,-y-18,'#668692',1)+
+ rect(-40,y-3,117,16,'#294351',7)+rect(-41,y-6,118,10,'#628492',5));
+}
 
+const skin='#e0a080', ink='#bd795e';
+function profileTorso(x,y,lean,look,breath){
+ const body=path('M-39 -210 Q-14 -220 12 -214 C43 -208 45 -188 52 -169 C58 -153 69 -143 65 -126 C62 -112 49 -101 47 -83 C43 -61 49 -44 57 -19 Q9 0 -61 -12 C-60 -27 -50 -40 -49 -58 C-48 -98 -66 -129 -64 -167 Q-63 -196 -39 -210Z','url(#shirt)')+
+ path('M-44 -204 Q-63 -150 -33 -88 Q-27 -50 -42 -25 L-13 -9 L-61 -12 C-60 -27 -50 -40 -49 -58 C-48 -98 -66 -129 -64 -167 Q-63 -196 -44 -204Z','#336e70')+
+ path('M-1 -127 Q12 -88 48 -79 Q17 -84 -1 -127 M45 -48Q11 -23 -9 -30L47 -55Z','#287070')+
+ path('M-59 -18 Q-13 -9 55 -24','none','#276967',3)+
+ path('M-19 -281 L17 -263 L19 -222 Q25 -216 30 -208 C24 -198 -8 -200 -34 -211 L-20 -228Z',skin)+
+ path('M-17 -269L19 -261L19 -239Q1 -241 -17 -256Z','#c58368')+
+ path('M-35 -209 Q3 -192 30 -208','none','#285f64',8);
+ return wrap(shift(x,y)+rotate(lean,0,0)+' scale(1 '+breath+')',body+wrap('translate(-3 -235) scale(.89) translate(-376 -300)',head(look-lean*.65)));
+}
+function limb(x1,y1,x2,y2,width1,width2,color){
+ const size=Math.hypot(x2-x1,y2-y1);
+ return wrap(shift(x1,y1)+rotate(Math.atan2(y2-y1,x2-x1)*180/Math.PI,0,0),
+  path(`M0 ${-width1} L${size} ${-width2} A${width2} ${width2} 0 0 1 ${size} ${width2} L0 ${width1} A${width1} ${width1} 0 0 1 0 ${-width1}`,color));
+}
+function shoeAt(x,y,angle,far){
+ const shoe=path('M-19 -6Q-15 -12 2 -10L17 -12 Q31 0 42 3L64 8 Q74 11 74 22Q62 30 -21 24Q-24 12 -19 -6Z',far?'#e8ede9':'#fffdf4')+
+ path('M-21 18 Q24 23 74 17 L74 25Q56 32 -22 26Z','#536c7c')+
+ path('M-20 0 L-7 2L4 14L-22 14Z M4 -5 Q21 -10 38 5L28 13L15 12Z','#c3d5d1')+
+ path('M16 -5 L27 -2 M23 0 L34 3 M29 5 L40 8','none','#fff',3);
+ return wrap(shift(x,y)+rotate(angle,0,18),shoe);
+}
+function profileLeg(hx,hy,fx,fy,far,tilt,standing){
+ const color=far?'#273c55':'#405474';
+ const d=Math.hypot(fx-hx,fy-hy);
+ const b=Math.sqrt(Math.max(0,180*180-d*d/4));
+ const kneeX=(hx+fx)/2+(fy-hy)*b/d;
+ const kneeY=(hy+fy)/2-(fx-hx)*b/d;
+ const shin=Math.hypot(fx-kneeX,fy-kneeY);
+ const theta=Math.atan2(kneeX-fx,fy-kneeY)*180/Math.PI;
+ const leg=limb(hx,hy,kneeX,kneeY,43-5*standing,29,color)+
+  wrap(shift(kneeX,kneeY)+rotate(theta,0,0),
+  path(`M-29 0Q-27 -32 0 -30Q30 -29 30 0 Q33 45 19 ${shin-7} L-18 ${shin-7}Z`,color)+
+  path(`M-20 ${shin-27} L21 ${shin-31} L20 ${shin-11} L-19 ${shin-8}Z`,far?'#556b80':'#687f97')+
+  line(20,3,13,shin-38,far?'#344e68':'#536987',2)+rect(-17,shin-11,34,14,'#bbcdcd'));
+ return leg+shoeAt(fx,fy,tilt,far);
+}
+function typingHand(x,y,far,tap){
+ const c=far?'#c98568':skin;
+ const a=path('M-7 -12 C10 -15 25 -16 38 -14 L57 -8 Q64 -5 64 0 Q64 4 58 2 L46 -2 L37 -2 Q23 11 0 10 L-7 9Z',c)+
+ path('M14 5 Q31 5 44 10 Q49 16 38 16 L12 12Z',c)+
+ path('M20 -10 Q39 -13 53 -6 L65 3 Q68 8 62 8 L50 2 L38 1 L48 5 L53 11 Q53 17 46 13 L35 7 L19 8Z',c)+
+ path('M31 -9L48 -6L59 0 M31 -3L46 0L54 6 M24 5L37 8','none',far?'#a76952':'#bc775e',1.7);
+ return wrap(shift(x,y)+rotate(tap,0,0),a);
+}
+function relaxedHand(x,y,tilt,far){
+ return wrap(shift(x,y)+rotate(tilt,0,0),path('M-13 -8 Q-10 1 -15 14 L-21 31 Q-21 40 -15 35 L-9 24 L-6 49 Q-4 57 1 52 L3 57 Q8 60 10 53 Q15 54 16 48 Q21 48 21 41 L19 25 Q16 11 12 -9Z',far?'#c8896d':skin)+path('M1 52L0 34M10 53L8 33M16 48L14 31 M-9 24L-6 17','none','#b7755c',1.5));
+}
+function profileArm(x,y,lean,far,release,stride,breath,t){
+ const a=lean*Math.PI/180;
+ const sx=x+(far?-16:4)+Math.sin(a)*182,sy=y-182*breath;
+ const lift=release*(1-release)*4;
+ const ex=sx+mix(14,3+stride*35,release)-10*lift;
+ const ey=sy+Math.sqrt(108**2-(ex-sx)**2);
+ const targetX=far?465:483;
+ const targetY=far?345:355;
+ const wristAngle=mix(Math.atan2(targetY-ey,targetX-ex),1.40-.40*stride,release);
+ const length=mix(Math.hypot(targetY-ey,targetX-ex),117,release);
+ const wx=ex+length*Math.cos(wristAngle);
+ const wy=ey+length*Math.sin(wristAngle);
+ const fabric=far?'#306b70':'#499491';
+ const color=far?'#c8896d':skin;
+
+ const sleeveAngle=-Math.atan2(ex-sx,ey-sy)*180/Math.PI;
+ let result=limb(sx,sy,ex,ey,23,19,color)+limb(ex,ey,wx,wy,19,12,color);
+ const sleeve=path('M-28 0 Q-27 -32 0 -31 Q27 -29 28 2 L29 62 Q3 74 -29 63Z',fabric)+
+ path('M-28 57 Q3 68 28 56L29 64Q4 76 -29 64Z',far?'#2e6163':'#327679')+
+ path('M-25 -6Q-16 -36 8 -28 Q-14 -25 -25 -6Z','#63aaa0');
+ result+=wrap(shift(sx,sy)+rotate(sleeveAngle,0,0),sleeve);
+ const finger=1.2*Math.sin(9*t+(far?2:0));
+ result+=fade(1-ramp(release,.5,.2),typingHand(wx,wy,far,release*88+finger))+
+         fade(ramp(release,.5,.2),relaxedHand(wx,wy,-12-21*stride,far));
+ return result;
+}
+
+function sideView(n,t,feedback){
+ const walking=n===13||n===16||n===15&&feedback;
+ const start=n===13?9.04:n===16?3.64:1.58;
+ const release=walking?ramp(t,start-1.45,1.19):0;
+ const retreat=walking?ramp(t,start-1.28,.92):0;
+ const rise=walking?ramp(t,start,1.42):0;
+ const time=walking?Math.max(0,t-start-1.42):0;
+ const beats=Math.min(7,time/.54);
+ const walk=walking?ramp(t,start+1.32,.30):0;
+ const shiftChair=-56*retreat-80*rise;
+ const seat=500+(n===4?30*(1-ramp(t,.72,1.55)):0);
+ const step=Math.floor(beats),phase=beats-step;
+ const dx=87, pace=beats<1?beats*.5:beats<6?beats-.5:5.5+(beats-6)*.5;
+ const x=325-56*retreat+50*rise+dx*pace;
+ const y=mix(seat-35,305.6,rise)+3.8*rise*Math.cos(Math.PI*beats)**2*ramp(beats,0,.4)*(1-ramp(beats,6.5,.5));
+ const back=n===3?7*(1-ramp(t,.5,1.35))-4*ramp(t,3.4,1.65)+4*pulse(t,17.3,18.8):0;
+ const bend=walking?19*Math.sin(Math.PI*rise)+4*release*(1-rise)+2*rise:0;
+ const lean=back+bend+.35*Math.sin(t*1.5);
+ const breath=1+.007*Math.sin(t*2);
+ const support=n===4?ramp(t,11.33,.76):n===6&&feedback?ramp(t,.75,.86):0;
+ const raised=n===6?1:n===4?ramp(t,10.91,.5):0;
+ function leg(far){
+  const lead=far?1:0;
+  const done=Math.max(0,Math.ceil((step-lead)/2));
+  const last=done?lead+2*done-1:0;
+  const swing=step<7&&step%2===lead;
+  const progress=swing?ramp(phase,0,1):0;
+  const next=Math.min(6,step+1);
+  const k=Math.min(6,mix(last,next,progress));
+  const spacing=1-clamp(k)+ramp(k,5,1);
+  const fx=mix(far?479:532,319+(far?-11:11)*spacing,retreat)+k*dx;
+  const floor=692-(far?8*(1-rise):0);
+  const lift=swing?30*Math.sin(phase*Math.PI)*(1.15-.5*phase):0;
+  const feet=raised*(46-9*support);
+  const fy=floor-27-lift-feet;
+  const roll=swing?17*Math.sin(phase*2*Math.PI):0;
+  return shadow(fx+16,floor+1,48,5,'#303f5436')+profileLeg(x,y,fx,fy,far,roll,rise);
+ }
+ let setting=furnishings(t,n)+chairProfile(310+shiftChair,seat,n===3?-4*ramp(t,3.7,1.3):0,-115);
+ if(support>0)setting+=fade(support,wrap(shift(0,36*(1-support)),path('M449 694L460 655H617L632 694Z','#425d6e')+path('M457 655L471 643H636L617 655Z','#8aa4ab')+rect(469,669,141,5,'#7895a0',2)));
+ const stride=-Math.cos(beats*Math.PI)*ramp(beats,0,1)*(1-ramp(beats,6,1));
+ const angle=n===9?7*(1-ramp(t,2.2,1.55)):0;
+ const lower=leg(true)+leg(false);
+ const pelvis=ellipse(x-4,y-5,51-7*rise,43,'#405474');
+ const farArm=profileArm(x,y,lean,true,release,stride,breath,t);
+ const nearArm=profileArm(x,y,lean,false,release,-stride,breath,t);
+ const closeRest=wrap(shift(310+shiftChair,seat),rest(30,-105));
+ const figure=lower+pelvis+farArm+profileTorso(x,y,lean,angle,breath)+nearArm;
+ let action=setting+lower+pelvis+farArm+profileTorso(x,y,lean,angle,breath)+closeRest+nearArm;
+ if(walk>0){
+  const pan=55*Math.min(5,pace);
+  const corridor=path('M-140 607H1360V801H-140Z','#b9cfca')+
+    line(-130,634,1360,634,'#e8f0e9',3)+line(-130,748,1360,748,'#e8f0e9',3)+
+    floorPlant(1360-pan,528,1.19)+
+    wrap('translate('+(-525-pan)+' 13) scale(.78)',furnishings(13,t,0));
+  action=fade(1-walk,setting+closeRest)+fade(walk,corridor)+figure;
+ }
+ if(n===3)action+=cue(247,414,50,61,pulse(t,3.5,6.3));
+ if(n===4)action+=cue(231,seat+52,55,33,pulse(t,.48,2.8));
+ if(n===9)action+=fade(pulse(t,2,6),path('M412 188H660','none','#ad7933',3)+ellipse(660,188,5,5,'#b27c37'));
+ return wrap(walking?'translate(70 122) scale(.85)':'translate(6 23) scale(1.03)',action);
+}
+
+function adultHand(x,y,mirror,press,reach,grip){
+ const color='#e8aa88';
+ const dx=mirror*reach;
+ let a=path(`M-44 -8Q${-44-dx*.26} 86 ${-60-dx*.52} 189L${-76-dx} 390H${78-dx}L${62-dx*.52} 190Q${43-dx*.26} 84 43 -8Z`,color);
+ a+=path(`M${-71-dx*.5} 176L${-86-dx} 560H${86-dx}L${71-dx*.5} 174Q${-dx*.5} 197 ${-71-dx*.5} 176Z`,'url(#shirt)');
+ a+=path('M-44 1 C-44 -37 -61 -57 -68 -82 Q-79 -109 -98 -127 C-116 -143 -108 -164 -96 -160 Q-82 -156 -69 -144 L-50 -125 L-47 -152 L45 -139 Q63 -113 58 -85 Q47 -26 43 1Z',color);
+ for(const [i,length] of [241,258,244,209].entries()){
+   const start=-37+i*28;
+   const tipX=start+(i-1.3)*(4-2*grip);
+   const tipY=-length+press*7*Math.sin(sceneTime*8+i*1.87)+(grip*16);
+   const outline=`M${start} -112 Q${start+1} -148 ${tipX} ${tipY}`;
+   a+=path(outline,'none','#be7b62',26)+path(outline,'none',color,24);
+   a+=wrap(shift(tipX,tipY),rect(-7,-7,14,19,'#f7cebb',6)+path('M-7 28 Q0 30 7 28M-6 51Q1 54 7 51','none','#ce8b72',1.6));
+ }
+ a+=path('M-48 -122 Q-4 -144 57 -117 L52 -68 L-46 -64Z',color)+path('M-90 -142Q-96 -154 -101 -151 M-49 -125Q-34 -94 -38 -67M-21 -16Q0 -10 27 -16 M-22 -123L-20 -108 M8 -125L8 -108 M35 -119L30 -101','none','#cd8c70',1.9);
+ return wrap(shift(x,y)+' scale('+mirror+' 1)',a);
+}
+function planView(n,t,feedback){
+ const move=n===7?ramp(t,.65,2.1):feedback?ramp(t,1.18,1.5):0;
+ const mouse=mix(1053,890,move);
+ const grip=n===7?1-ramp(t,3.5,.78)+pulse(t,5.9,7.6):1;
+ const x=mix(596,mouse,grip);
+ let s=rect(0,0,1260,1040,'url(#oak)');
+ for(let i=0;i<12;i++)s+=path(`M0 ${i*93}q270 -11 565 1 t640 -5`,'none','#cb955d47',2);
+ s+=rect(218,-36,449,136,'#6c625163',22)+rect(218,-49,449,139,'#385762',21)+rect(218,-62,449,139,'#65838d',19)+rect(383,-69,119,117,'#3c5865',7);
+ s+=rect(42,157,1116,462,'#788f85',34)+rect(42,150,1116,462,'#90b5ae',34)+
+ '<rect x="52" y="160" width="1096" height="442" fill="none" stroke="#c3d7cc" stroke-width="2" stroke-dasharray="6 5" rx="28"/>'+
+ use('keycaps','translate(438 237) scale(17.2 18)')+use('phone','translate(1001 55) rotate(80) scale(10.5)')+
+ wrap(shift(mouse,388),shadow(7,12,93,152)+rect(-90,-150,180,304,'#415969',85)+rect(-90,-163,180,302,'#e0e8e8',85)+rect(-88,-163,169,282,'#fcfbf7',83)+
+ path('M0 -160V-28M-87 -29Q0 -20 82 -29','none','#aabbbf',4)+rect(-11,-112,22,58,'#47616a',11));
+ s+=adultHand(306,542,-1,1,-26,false)+adultHand(x,542-24*grip,1,1-grip,grip*(mouse-824),grip);
+ if(n===7||feedback)s+=fade(pulse(t,.04,2.65),path('M1028 189H868M891 169L868 189L891 209','none','#2f6270',8));
+ return s;
+}
+function frame(n,t,feedback=false){
+ sceneTime=t;
+ sceneBlink=(t%4.9>2.08&&t%4.9<2.24)||(t%7.08>4.2&&t%7.08<4.32);
+ sceneTalking=typeof window==="undefined"||!window.inLesson || document.getElementById('stage').classList.contains('speaking');
+ if(n===7||n===8)return planView(n,t,feedback);
+ const side=[3,4,6,9,13,15,16].includes(n);
+ const presenter=[1,17,18,19].includes(n);
+ let view=side?sideView(n,t,feedback):wrap(presenter?'translate(315 70) scale(.73)':'translate(88 21) scale(.83)',workstation(n,t,feedback));
+ if(n===18 && t>1.1 && t<6.25) view=wrap("translate(248 139) scale(.78)",sideView(3,t,false));
+ if(n===18 && t>=7.85 && t<10.7) view=planView(7,t-7.85,false);
+ if(n===18 && t>=19.7) return sideView(16,t-16.57,false);
+ if(n===19)view=wrap('translate(300 70) scale(.73)',shadow(532,745,425,105)+use('desk-frame')+use('table')+use('desk-blotter')+use('notebook')+use('plant','translate(898 420) scale(.86)')+screensOnTable(19,t,false)+use('keycaps','matrix(3.72 1.55 -3.55 1.64 551.95 406.04)')+use('mouse',shift(626,467))+wrap('translate(-60 15)',use('chair-base')+use('seat')+use('chair-back')+use('armrest')));
+ if(presenter&&!(n===18&&t>=7.85&&t<10.7))view+=guideAdult({x:56,y:121,scale:1.19,pose:n===1||n===18});
+ return (side||presenter?'':floorPlant(109,491,.79))+view;
+}
+function svgScene(n,t,feedback=false){
+ return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800" stroke-linecap="round" stroke-linejoin="round">'+art+room+'<g data-live="yes">'+frame(n,t,feedback)+'</g></svg>';
+}
+if(typeof window!=="undefined")window.inLesson=true;
+function lessonFrame(n,t,feedback,done){
+ const overhead=n===7||n===8||(n===18&&t>=7.85&&t<10.7);
+ const transform=overhead?'translate(0 62) scale(.64)':'translate(0 112) scale(.628)';
+ return wrap(transform,frame(n,t,feedback));
+}
+function studioScene(n,{t=0,feedback=false,done=false}={}){
+ return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720" stroke-linecap="round" stroke-linejoin="round">'+art+
+ rect(0,0,1280,720,'#eae9e0')+wrap('translate(0 62) scale(.68 .83)',room)+
+ '<g data-frame="">'+lessonFrame(n,t,feedback,done)+'</g></svg>';
+}
+if(typeof window!=="undefined")window.drawFrame=lessonFrame;
 window.drawLessonScene=studioScene;})();</script><script>(function(){'use strict';
 const $=id=>document.getElementById(id),screens=window.lessonScreens,key='fritz-ergonomics-studio-20261214';
 let state={index:0,answers:{},completed:false};try{localStorage.removeItem(key);localStorage.removeItem('fritz-ergonomics-female-narrated-v1')}catch{}
